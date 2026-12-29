@@ -57,7 +57,8 @@ Available `compression` methods are `STORE` (no compression) and `DEFLATE`.
 The `compressionOptions` parameter depends on the compression type. With
 `STORE` (no compression), this parameter is ignored. With `DEFLATE`, you can
 give the compression level with `compressionOptions : {level:6}` (or any level
-between 1 (best speed) and 9 (best compression)).
+between 1 (best speed) and 9 (best compression)). Level 0 writes uncompressed
+blocks inside the DEFLATE stream.
 
 Note : if the entry is *already* compressed (coming from a compressed zip file),
 calling `generateAsync()` with a different compression level won't update the entry.

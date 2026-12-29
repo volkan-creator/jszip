@@ -363,3 +363,21 @@ JSZipTestUtils.testZipFile("generate with promises as files", "ref/all.zip", fun
             done();
         })["catch"](JSZipTestUtils.assertNoError);
 });
+
+QUnit.test("DEFLATE level zero keeps the data uncompressed", function (assert) {
+    var zip = new JSZip();
+    var text = new Array(4097).join("a");
+    zip.file("repeat.txt", text);
+    return zip.generateAsync({
+        type: "binarystring",
+        compression: "DEFLATE",
+        compressionOptions: {level: 0}
+    }).then(function (data) {
+        assert.ok(data.length > text.length, "the repeated bytes were not compressed");
+        return JSZip.loadAsync(data);
+    }).then(function (loaded) {
+        return loaded.file("repeat.txt").async("string");
+    }).then(function (content) {
+        assert.equal(content, text, "the file round-trips");
+    });
+});
